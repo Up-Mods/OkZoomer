@@ -4,16 +4,16 @@ minecraft = "26.3"
 shadow = "9.6.1"
 mod_publish_plugin = "2.2.1"
 
-fabric_loom = "1.19.3"
+fabric_loom = "1.19.4"
 fabric_loader = "0.20.1"
 moddevgradle = "2.0.148"
-neoforge = "26.3.0.99"
+neoforge = "26.3.0.118"
 
-fabric_api = "0.165.0+26.3"
+fabric_api = "0.167.0+26.3"
 wrench_wrapper = "0.9.3"
 
-modmenu = "21.0.0"
-sodium = "0.9.2+mc26.3"
+modmenu = "21.0.1"
+sodium = "0.9.3+mc26.3"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
