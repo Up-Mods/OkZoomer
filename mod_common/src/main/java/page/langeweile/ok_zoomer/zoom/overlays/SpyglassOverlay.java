@@ -1,8 +1,7 @@
 package page.langeweile.ok_zoomer.zoom.overlays;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
@@ -33,7 +32,7 @@ public class SpyglassOverlay implements Overlay {
 
 	// TODO - Consider whether a third-person view block tweak option is desirable
 	@Override
-	public void extractOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, EasedTransitionMode transitionMode) {
+	public void extractOverlay(GuiGraphicsExtractor graphics, float partialTicks, EasedTransitionMode transitionMode) {
 		int guiWidth = graphics.guiWidth();
 		int guiHeight = graphics.guiHeight();
 		float smallerLength = (float) Math.min(guiWidth, guiHeight);
@@ -44,11 +43,11 @@ public class SpyglassOverlay implements Overlay {
 		int y = (guiHeight - height) / 2;
 		int borderX = x + width;
 		int borderY = y + height;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, textureId, x, y, 0.0F, 0.0F, width, height, width, height);
-		graphics.fill(RenderPipelines.GUI, 0, borderY, guiWidth, guiHeight, CommonColors.BLACK);
-		graphics.fill(RenderPipelines.GUI, 0, 0, guiWidth, y, CommonColors.BLACK);
-		graphics.fill(RenderPipelines.GUI, 0, y, x, borderY, CommonColors.BLACK);
-		graphics.fill(RenderPipelines.GUI, borderX, y, guiWidth, borderY, CommonColors.BLACK);
+		graphics.blit(GuiPipeline.TEXTURED, textureId, x, y, 0.0F, 0.0F, width, height, width, height);
+		graphics.fill(GuiPipeline.DEFAULT, 0, borderY, guiWidth, guiHeight, CommonColors.BLACK);
+		graphics.fill(GuiPipeline.DEFAULT, 0, 0, guiWidth, y, CommonColors.BLACK);
+		graphics.fill(GuiPipeline.DEFAULT, 0, y, x, borderY, CommonColors.BLACK);
+		graphics.fill(GuiPipeline.DEFAULT, borderX, y, guiWidth, borderY, CommonColors.BLACK);
 	}
 
 	@Override
@@ -57,11 +56,11 @@ public class SpyglassOverlay implements Overlay {
 	}
 
 	@Override
-	public void tickBeforeRender(DeltaTracker deltaTracker) {
+	public void update(float delta) {
 		if (!this.active) {
 			this.scale = 0.5F;
 		} else {
-			this.scale = Mth.lerp(0.5F * deltaTracker.getGameTimeDeltaTicks(), this.scale, 1.125F);
+			this.scale = Mth.lerp(0.5F * delta, this.scale, 1.125F);
 		}
 	}
 }

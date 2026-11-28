@@ -68,7 +68,7 @@ public class ZoomUtils {
 	}
 
 	public static void keepZoomStepsWithinBounds() {
-		ZoomUtils.zoomStep = Mth.clamp(zoomStep, 0, OkZoomerConfigManager.CONFIG.zoomScrolling.scrollStepLimit.value());
+		ZoomUtils.zoomStep = Math.clamp(zoomStep, 0, OkZoomerConfigManager.CONFIG.zoomScrolling.scrollStepLimit.value());
 	}
 
 	public static boolean hasSpyglass(LocalPlayer player) {

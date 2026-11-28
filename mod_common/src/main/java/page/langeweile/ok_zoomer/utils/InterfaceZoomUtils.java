@@ -9,8 +9,8 @@ public class InterfaceZoomUtils {
 	private static float translation = 0.0F;
 	private static float scale = 1.0F;
 
-	public static void tick(DeltaTracker deltaTracker) {
-		float fov = Zoom.getZoomCore().transitionMode().applyZoom(1.0F, deltaTracker.getGameTimeDeltaPartialTick(true));
+	public static void tick(float partialTicks) {
+		float fov = Zoom.getZoomCore().transitionMode().applyZoom(1.0F, partialTicks);
 		InterfaceZoomUtils.translation = 2.0F / ((1.0F / fov) - 1.0F);
 		InterfaceZoomUtils.scale = 1.0F / fov;
 	}

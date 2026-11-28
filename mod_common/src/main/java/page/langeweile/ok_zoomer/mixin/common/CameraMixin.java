@@ -65,7 +65,7 @@ public class CameraMixin {
 	}
 
 	@ModifyArg(
-		method = "createProjectionMatrixForCulling",
+		method = "createCullFrustum",
 		at = @At(
 			value = "INVOKE",
 			target = "Ljava/lang/Math;max(FF)F"

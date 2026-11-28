@@ -59,9 +59,9 @@ public class OkZoomerSelectionList extends ContainerObjectSelectionList<OkZoomer
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			this.widget.setPosition(this.screen.width / 2 - 155, this.getContentY() + this.paddingTop);
-			this.widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			this.widget.extractRenderState(graphics);
 		}
 
 		@Override
@@ -96,16 +96,16 @@ public class OkZoomerSelectionList extends ContainerObjectSelectionList<OkZoomer
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			int x = this.screen.width / 2 - 155;
 			int y = this.getContentY();
 
 			this.leftButton.setPosition(x, y + 2);
-			this.leftButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			this.leftButton.extractRenderState(graphics);
 
 			if (this.rightButton != null) {
 				this.rightButton.setPosition(x + 160, y + 2);
-				this.rightButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+				this.rightButton.extractRenderState(graphics);
 			}
 		}
 

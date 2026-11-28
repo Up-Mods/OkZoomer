@@ -1,8 +1,7 @@
 package page.langeweile.ok_zoomer.zoom.overlays;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import page.langeweile.ok_zoomer.zoom.transitions.EasedTransitionMode;
@@ -22,10 +21,10 @@ public class VignetteOverlay implements Overlay {
 	}
 
 	@Override
-	public void extractOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, EasedTransitionMode transitionMode) {
-		float fade = transitionMode.getFade(deltaTracker.getGameTimeDeltaPartialTick(true));
+	public void extractOverlay(GuiGraphicsExtractor graphics, float partialTicks, EasedTransitionMode transitionMode) {
+		float fade = transitionMode.getFade(partialTicks);
 		int color = ARGB.colorFromFloat(1.0F, fade, fade, fade);
-		graphics.blit(RenderPipelines.VIGNETTE, this.textureId, 0, 0, 0.0F, 0.0F, graphics.guiWidth(), graphics.guiHeight(), graphics.guiWidth(), graphics.guiHeight(), color);
+		graphics.blit(GuiPipeline.VIGNETTE, this.textureId, 0, 0, 0.0F, 0.0F, graphics.guiWidth(), graphics.guiHeight(), graphics.guiWidth(), graphics.guiHeight(), color);
 	}
 
 	@Override

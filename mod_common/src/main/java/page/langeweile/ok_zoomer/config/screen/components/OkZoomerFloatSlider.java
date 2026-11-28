@@ -51,7 +51,7 @@ public class OkZoomerFloatSlider extends AbstractSliderButton {
 
 	@Override
 	protected void applyValue() {
-		float value = (float) (Mth.floor(Mth.lerp(Mth.clamp(this.value, 0.0, 1.0), this.minValue, this.maxValue) * 10.0) / 10.0);
+		float value = (float) (Mth.floor(Mth.lerp(Math.clamp(this.value, 0.0, 1.0), this.minValue, this.maxValue) * 10.0) / 10.0);
 		this.responder.accept(value);
 		this.internalValue = value;
 	}

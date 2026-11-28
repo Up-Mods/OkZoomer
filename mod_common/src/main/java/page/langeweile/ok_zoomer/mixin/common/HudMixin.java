@@ -3,11 +3,13 @@ package page.langeweile.ok_zoomer.mixin.common;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,21 +22,27 @@ import page.langeweile.ok_zoomer.zoom.Zoom;
 // This mixin should have a higher priority than Fabric API for compatibility reasons
 @Mixin(value = Hud.class, priority = 998)
 public abstract class HudMixin {
+	@Inject(method = "update", at = @At("TAIL"))
+	private void injectZoomOverlayUpdate(DeltaTracker deltaTracker, CallbackInfo ci, @Local LocalPlayer player) {
+		if (player != null && Zoom.getZoomCore().overlay() != null) {
+			Zoom.getZoomCore().overlay().update(deltaTracker.getGameTimeDeltaTicks());
+		}
+	}
+
 	@Inject(
 		method = "extractCameraOverlays",
 		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/client/DeltaTracker;getGameTimeDeltaTicks()F"
+			value = "INVOKE_ASSIGN",
+			target = "Lnet/minecraft/client/DeltaTracker;getGameTimeDeltaPartialTick(Z)F"
 		)
 	)
-	private void injectZoomOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci, @Share("cancelOverlay") LocalBooleanRef cancelOverlay) {
+	private void injectZoomOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci, @Local(ordinal = 0) float partialTicks, @Share("cancelOverlay") LocalBooleanRef cancelOverlay) {
 		cancelOverlay.set(false);
 		if (Zoom.getZoomCore().overlay() != null) {
 			var overlay = Zoom.getZoomCore().overlay();
-			overlay.tickBeforeRender(deltaTracker);
 			if (overlay.getActive()) {
 				cancelOverlay.set(overlay.cancelOverlayRendering());
-				InterfaceZoomUtils.breakoutInterface(graphics, () -> overlay.extractOverlay(graphics, deltaTracker, Zoom.getZoomCore().transitionMode()));
+				InterfaceZoomUtils.breakoutInterface(graphics, () -> overlay.extractOverlay(graphics, partialTicks, Zoom.getZoomCore().transitionMode()));
 			}
 		}
 	}
@@ -61,34 +69,34 @@ public abstract class HudMixin {
 	}
 
 	@WrapMethod(method = "extractRenderState")
-	private void zoomGui(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+	private void zoomGui(GuiGraphicsExtractor graphics, Operation<Void> original) {
 		if (OkZoomerConfigManager.CONFIG.appearance.persistentInterface.value() || !Zoom.getZoomCore().transitionMode().getActive()) {
-			original.call(graphics, deltaTracker);
+			original.call(graphics);
 		} else {
-			InterfaceZoomUtils.tick(deltaTracker);
-			InterfaceZoomUtils.zoomInterface(graphics, () -> original.call(graphics, deltaTracker));
+			InterfaceZoomUtils.tick(graphics.deltaTracker().getGameTimeDeltaPartialTick(false));
+			InterfaceZoomUtils.zoomInterface(graphics, () -> original.call(graphics));
 		}
 	}
 
 	@WrapMethod(method = "extractCrosshair")
-	private void hideCrosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+	private void hideCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
 		if (OkZoomerConfigManager.CONFIG.appearance.hideCrosshair.value()) {
-			original.call(graphics, deltaTracker);
+			original.call(graphics);
 		} else {
-			InterfaceZoomUtils.breakoutInterface(graphics, () -> original.call(graphics, deltaTracker));
+			InterfaceZoomUtils.breakoutInterface(graphics, () -> original.call(graphics));
 		}
 	}
 
 	// The "fade the whole pipeline" approach was too good to last forever,
 	// We'll just fade on GuiGraphics level
 	@WrapMethod(method = "extractCrosshair")
-	private void fadeCrosshair(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, Operation<Void> original) {
+	private void fadeCrosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
 		if (OkZoomerConfigManager.CONFIG.appearance.hideCrosshair.value()) {
-			ZoomUtils.setFadeModifier(1.0F - Zoom.getZoomCore().transitionMode().getFade(deltaTracker.getGameTimeDeltaPartialTick(true)));
-			original.call(guiGraphics, deltaTracker);
+			ZoomUtils.setFadeModifier(1.0F - Zoom.getZoomCore().transitionMode().getFade(graphics.deltaTracker().getGameTimeDeltaPartialTick(false)));
+			original.call(graphics);
 			ZoomUtils.setFadeModifier(null);
 		} else {
-			original.call(guiGraphics, deltaTracker);
+			original.call(graphics);
 		}
 	}
 }

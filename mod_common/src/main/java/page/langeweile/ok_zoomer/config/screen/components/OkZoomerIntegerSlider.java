@@ -51,7 +51,7 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 
 	@Override
 	protected void applyValue() {
-		int value = Mth.floor(Mth.lerp(Mth.clamp(this.value, 0.0, 1.0), this.minValue, this.maxValue));
+		int value = Mth.floor(Mth.lerp(Math.clamp(this.value, 0.0, 1.0), this.minValue, this.maxValue));
 		this.responder.accept(value);
 		this.internalValue = value;
 	}

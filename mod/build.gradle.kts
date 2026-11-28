@@ -32,9 +32,11 @@ dependencies {
 	implementation(project(":mod_fabric")) {
 		isTransitive = false
 	}
+	/*
 	implementation(project(":mod_norge")) {
 		isTransitive = false
 	}
+	 */
 }
 
 // TODO - Somehow make a source JAR from all of this
@@ -72,7 +74,7 @@ publishMods {
 	modrinth {
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		projectId = "aXf2OSFU"
-		minecraftVersions.addAll(listOf("26.3"))
+		minecraftVersions.addAll(listOf("26.4"))
 
 		optional {
 			id = "P7dR8mSH" // Fabric API
@@ -90,7 +92,7 @@ publishMods {
 	curseforge {
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		projectId = "354047"
-		minecraftVersions.addAll(listOf("26.3"))
+		minecraftVersions.addAll(listOf("26.4"))
 		javaVersions.addAll(listOf(JavaVersion.VERSION_25))
 		client = true
 		changelogType = "markdown"
