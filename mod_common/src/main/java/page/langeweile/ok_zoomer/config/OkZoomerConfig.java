@@ -123,7 +123,7 @@ public class OkZoomerConfig extends ReflectiveConfig {
 		public final TrackedValue<Boolean> reduceSensitivity = this.value(true);
 
 		@WidgetSize(Size.HALF)
-		@Comment("The scale of the mouse sensitivity used during zoom.")
+		@Comment("Changes the scale of mouse sensitivity while zooming.")
 		@FloatRange(min = Float.MIN_NORMAL, max = 16.0F)
 		@RangeSubset(min = 1, max = 8)
 		public final TrackedValue<Float> sensitivityScale = this.value(1.0F);
