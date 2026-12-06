@@ -32,7 +32,7 @@ public class OkZoomerConfig extends ReflectiveConfig {
 	public static final class ZoomTransitionConfig extends Section {
 		@WidgetSize(Size.HALF)
 		@Comment("""
-			"INSTANT": The zoom will abruptly transition between its off and on states.
+			"INSTANT": The zoom will immediately transition between its off and on states.
 			"LINEAR": The zoom will linearly transition between its off and on states.
 			"SMOOTH": The zoom will smoothly transition between its off and on states using the game's smooth curve.
 			"SINE": The zoom will smoothly transition between its off and on states using a sine curve.
@@ -43,7 +43,7 @@ public class OkZoomerConfig extends ReflectiveConfig {
 
 		@WidgetSize(Size.HALF)
 		@Comment("""
-			"INSTANT": The zoom will abruptly transition between its on and off states.
+			"INSTANT": The zoom will immediately transition between its on and off states.
 			"LINEAR": The zoom will linearly transition between its on and off states.
 			"SMOOTH": The zoom will smoothly transition between its on and off states using the game's smooth curve.
 			"SINE": The zoom will smoothly transition between its on and off states using a sine curve.
@@ -173,7 +173,7 @@ public class OkZoomerConfig extends ReflectiveConfig {
 
 		@WidgetSize(Size.HALF)
 		@Comment("""
-			"INSTANT": The zoom will abruptly transition between each increment.
+			"INSTANT": The zoom will immediately transition between each increment.
 			"LINEAR": The zoom will linearly transition between each increment.
 			"SMOOTH": The zoom will smoothly transition between each increment using the game's smooth curve.
 			"SINE": The zoom will smoothly transition between each increment using a sine curve.

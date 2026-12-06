@@ -5,7 +5,7 @@
 	"config.ok_zoomer.zoom_transition": "Transições de zoom",
 	"config.ok_zoomer.zoom_transition.start_transition": "Transição inicial",
 	"config.ok_zoomer.zoom_transition.start_transition.instant": "Não",
-	"config.ok_zoomer.zoom_transition.start_transition.instant.tooltip": "O zoom irá transitar entre os estados desativo e ativo de forma abrupta.",
+	"config.ok_zoomer.zoom_transition.start_transition.instant.tooltip": "O zoom irá transitar imediatamente entre os estados desativo e ativo.",
 	"config.ok_zoomer.zoom_transition.start_transition.linear": "Linear",
 	"config.ok_zoomer.zoom_transition.start_transition.linear.tooltip": "O zoom irá transitar linearmente entre os estados desativo e ativo.",
 	"config.ok_zoomer.zoom_transition.start_transition.smooth": "Suave",
