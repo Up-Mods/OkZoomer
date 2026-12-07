@@ -21,7 +21,7 @@ public @interface RangeSubset {
 	final class Processor implements ConfigFieldAnnotationProcessor<RangeSubset> {
 		@Override
 		public void process(RangeSubset annotation, MetadataContainerBuilder<?> builder) {
-			builder.metadata(TYPE, size -> size.set(annotation.min(), annotation.max()));
+			builder.metadata(TYPE, range -> range.set(annotation.min(), annotation.max()));
 		}
 	}
 

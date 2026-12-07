@@ -3,6 +3,7 @@ package page.langeweile.ok_zoomer.config.screen.components;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 import org.quiltmc.config.api.values.TrackedValue;
 import page.langeweile.ok_zoomer.config.metadata.DisplayInSeconds;
@@ -25,7 +26,7 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 		), 0.0);
 		this.optionText = optionText;
 		this.responder = responder;
-		this.displayInSeconds = trackedValue.hasMetadata(DisplayInSeconds.TYPE);
+		this.displayInSeconds = trackedValue.hasMetadata(DisplayInSeconds.TYPE) && trackedValue.metadata(DisplayInSeconds.TYPE);
 		this.internalValue = this.displayInSeconds ? (value * 10.0F / 200.0F) : value;
 
 		int minValue = 0;
@@ -44,11 +45,14 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 		this.updateMessage();
 	}
 
+	// FIXME - Determine whether a custom narrator message is needed here
 	@Override
 	protected void updateMessage() {
 		this.message = CommonComponents.optionNameValue(
 			optionText,
-			Component.translatable("config.ok_zoomer.seconds", String.format("%.2f", this.internalValue))
+			this.displayInSeconds
+				? Component.translatable("config.ok_zoomer.seconds", String.format("%.2f", this.internalValue))
+				: Component.literal(Float.toString(this.internalValue))
 		);
 	}
 
