@@ -5,6 +5,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.quiltmc.config.api.values.TrackedValue;
+import page.langeweile.ok_zoomer.config.metadata.DisplayInSeconds;
 import page.langeweile.ok_zoomer.config.metadata.RangeSubset;
 
 import java.util.function.Consumer;
@@ -14,7 +15,8 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 	private final int minValue;
 	private final int maxValue;
 	private final Consumer<Integer> responder;
-	private int internalValue;
+	private final boolean displayInSeconds;
+	private float internalValue;
 
 	public OkZoomerIntegerSlider(TrackedValue<Integer> trackedValue, Component optionText, int x, int y, int width, int height, int value, Consumer<Integer> responder) {
 		super(x, y, width, height, CommonComponents.optionNameValue(
@@ -23,7 +25,8 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 		), 0.0);
 		this.optionText = optionText;
 		this.responder = responder;
-		this.internalValue = value;
+		this.displayInSeconds = trackedValue.hasMetadata(DisplayInSeconds.TYPE);
+		this.internalValue = this.displayInSeconds ? (value * 10.0F / 200.0F) : value;
 
 		int minValue = 0;
 		int maxValue = 100;
@@ -45,7 +48,7 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 	protected void updateMessage() {
 		this.message = CommonComponents.optionNameValue(
 			optionText,
-			Component.literal(String.valueOf(this.internalValue))
+			Component.translatable("config.ok_zoomer.seconds", String.format("%.2f", this.internalValue))
 		);
 	}
 
@@ -53,6 +56,6 @@ public class OkZoomerIntegerSlider extends AbstractSliderButton {
 	protected void applyValue() {
 		int value = Mth.floor(Mth.lerp(Math.clamp(this.value, 0.0, 1.0), this.minValue, this.maxValue));
 		this.responder.accept(value);
-		this.internalValue = value;
+		this.internalValue = this.displayInSeconds ? value / 20.0F : value;
 	}
 }

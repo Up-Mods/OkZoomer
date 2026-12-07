@@ -8,6 +8,7 @@ import org.quiltmc.config.api.annotations.SerializedNameConvention;
 import org.quiltmc.config.api.metadata.NamingSchemes;
 import org.quiltmc.config.api.values.TrackedValue;
 import page.langeweile.ok_zoomer.config.ConfigEnums.*;
+import page.langeweile.ok_zoomer.config.metadata.DisplayInSeconds;
 import page.langeweile.ok_zoomer.config.metadata.RangeSubset;
 import page.langeweile.ok_zoomer.config.metadata.WidgetSize;
 import page.langeweile.ok_zoomer.config.metadata.WidgetSize.Size;
@@ -56,12 +57,14 @@ public class OkZoomerConfig extends ReflectiveConfig {
 		@Comment("Controls how long the end transition should last for. 20 ticks is equal to 1 second.")
 		@IntegerRange(min = 0, max = Integer.MAX_VALUE)
 		@RangeSubset(min = 0, max = 100)
+		@DisplayInSeconds
 		public final TrackedValue<Integer> startTransitionTicks = this.value(8);
 
 		@WidgetSize(Size.HALF)
 		@Comment("Controls how long the start transition should last for. 20 ticks is equal to 1 second.")
 		@IntegerRange(min = 0, max = Integer.MAX_VALUE)
 		@RangeSubset(min = 0, max = 100)
+		@DisplayInSeconds
 		public final TrackedValue<Integer> endTransitionTicks = this.value(8);
 
 		@WidgetSize(Size.HALF)
@@ -186,6 +189,7 @@ public class OkZoomerConfig extends ReflectiveConfig {
 		@Comment("Controls how long should the transition last for. 20 ticks is equal to 1 second.")
 		@IntegerRange(min = 0, max = Integer.MAX_VALUE)
 		@RangeSubset(min = 0, max = 100)
+		@DisplayInSeconds
 		public final TrackedValue<Integer> transitionTicks = this.value(8);
 
 		@WidgetSize(Size.HALF)
