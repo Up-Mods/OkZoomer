@@ -33,9 +33,9 @@
 		"ok_zoomer.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": ">=26.3- <26.4",
-		"fabric-api": ">=0.167.0"
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4- <27.1",
+		"fabric-api": ">=0.169.2"
 	},
 	"custom": {
 		"vmp:incompatibleConfig": [

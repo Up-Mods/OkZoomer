@@ -1,5 +1,5 @@
 [versions]
-minecraft = "26.4-rc-1"
+minecraft = "26.4-rc-2"
 
 shadow = "9.6.1"
 mod_publish_plugin = "2.2.1"
@@ -10,7 +10,7 @@ moddevgradle = "2.0.149"
 neoforge = "26.4.0-alpha.0+rc-2.20261207.202146"
 fancymodloader = "13.0.0"
 
-fabric_api = "0.169.1+26.4"
+fabric_api = "0.169.2+26.4"
 wrench_wrapper = "0.9.3"
 
 modmenu = "22.0.0-beta.2"

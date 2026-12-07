@@ -72,7 +72,7 @@ publishMods {
 	modrinth {
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		projectId = "aXf2OSFU"
-		minecraftVersions.addAll(listOf("26.4-rc-1"))
+		minecraftVersions.addAll(listOf("26.4-rc-1", "26.4-rc-2"))
 
 		optional {
 			id = "P7dR8mSH" // Fabric API
