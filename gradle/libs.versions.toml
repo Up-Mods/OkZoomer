@@ -7,7 +7,7 @@ mod_publish_plugin = "2.2.1"
 fabric_loom = "1.19.7"
 fabric_loader = "0.20.1"
 moddevgradle = "2.0.149"
-neoforge = "26.3.0.119"
+neoforge = "26.4.0-alpha.0+rc-2.20261207.202146"
 fancymodloader = "13.0.0"
 
 fabric_api = "0.169.1+26.4"

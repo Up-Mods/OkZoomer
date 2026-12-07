@@ -14,13 +14,13 @@ java {
 }
 
 repositories {
+	maven("https://maven.neoforged.net/releases") // TODO - Revert
 	exclusiveContent {
 		forRepository {
-			maven("https://maven.neoforged.net/releases")
+			maven("https://prmaven.neoforged.net/NeoForge/pr3748")
 		}
 		filter {
-			includeGroupAndSubgroups("net.minecraftforge")
-			includeGroupAndSubgroups("net.neoforged")
+			includeModule("net.neoforged", "neoforge")
 		}
 	}
 }
