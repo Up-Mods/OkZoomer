@@ -1,0 +1,28 @@
+{
+	"jars": [
+		{
+			"identifier": {
+				"group": "page.langeweile.wrench_wrapper",
+				"artifact": "ww_api_neoforge"
+			},
+			"version": {
+				"range": "[0.9.3,)",
+				"artifactVersion": "0.9.3"
+			},
+			"path": "META-INF/jars/ww_api_neoforge-0.9.3.jar",
+			"isObfuscated": false
+		},
+		{
+			"identifier": {
+				"group": "page.langeweile.wrench_wrapper",
+				"artifact": "ww_impl"
+			},
+			"version": {
+				"range": "[0.9.3,)",
+				"artifactVersion": "0.9.3"
+			},
+			"path": "META-INF/jars/ww_impl-0.9.3.jar",
+			"isObfuscated": false
+		}
+	]
+}

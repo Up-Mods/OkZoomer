@@ -9,6 +9,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
+import net.neoforged.neoforge.client.extensions.IKeyMappingExtension;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import page.langeweile.ok_zoomer.config.screen.OkZoomerConfigScreen;
 import page.langeweile.ok_zoomer.events.ApplyLoadOnceOptionsEvent;
@@ -20,12 +21,12 @@ import page.langeweile.ok_zoomer.key_binds.ZoomKeyBinds;
 public class RegisterEvents {
 	@SubscribeEvent
 	public static void registerKeys(RegisterKeyMappingsEvent event) {
-		ZoomKeyBinds.ZOOM_KEY.setKeyConflictContext(KeyConflictContext.IN_GAME);
+		((IKeyMappingExtension) ZoomKeyBinds.ZOOM_KEY).setKeyConflictContext(KeyConflictContext.IN_GAME);
 		event.register(ZoomKeyBinds.ZOOM_KEY);
 		if (ZoomKeyBinds.areExtraKeyBindsEnabled()) {
-			ZoomKeyBinds.DECREASE_ZOOM_KEY.setKeyConflictContext(KeyConflictContext.IN_GAME);
-			ZoomKeyBinds.INCREASE_ZOOM_KEY.setKeyConflictContext(KeyConflictContext.IN_GAME);
-			ZoomKeyBinds.RESET_ZOOM_KEY.setKeyConflictContext(KeyConflictContext.IN_GAME);
+			((IKeyMappingExtension) ZoomKeyBinds.DECREASE_ZOOM_KEY).setKeyConflictContext(KeyConflictContext.IN_GAME);
+			((IKeyMappingExtension) ZoomKeyBinds.INCREASE_ZOOM_KEY).setKeyConflictContext(KeyConflictContext.IN_GAME);
+			((IKeyMappingExtension) ZoomKeyBinds.RESET_ZOOM_KEY).setKeyConflictContext(KeyConflictContext.IN_GAME);
 			event.register(ZoomKeyBinds.DECREASE_ZOOM_KEY);
 			event.register(ZoomKeyBinds.INCREASE_ZOOM_KEY);
 			event.register(ZoomKeyBinds.RESET_ZOOM_KEY);

@@ -1,6 +1,6 @@
 plugins {
-	id("mod_conventions_common")
-	alias(libs.plugins.moddevgradle)
+	id("mod_conventions_loader")
+	alias(libs.plugins.fabric.loom)
 }
 
 base.archivesName = "ok_zoomer-neo"
@@ -19,40 +19,32 @@ repositories {
 			maven("https://maven.neoforged.net/releases")
 		}
 		filter {
-			includeModule("net.neoforged", "neoforge")
+			includeGroupAndSubgroups("net.minecraftforge")
+			includeGroupAndSubgroups("net.neoforged")
 		}
 	}
 }
 
-neoForge {
-	version = libs.versions.neoforge.get()
-
-	runs {
-		register("client") {
-			client()
-		}
-	}
-
+loom {
 	mods {
 		register("ok_zoomer") {
-			sourceSet(sourceSets.main.get())
+			sourceSet("main")
 		}
 	}
+}
+
+tasks.jar {
+	from()
 }
 
 dependencies {
-	implementation(project(":mod_common")) {
-		isTransitive = false
-	}
+	minecraft(libs.minecraft)
+	implementation(libs.neoforge)
+	implementation(libs.fancymodloader)
 
 	implementation(libs.wrench.wrapper.api.neoforge)
-	jarJar(libs.bundles.wrench.wrapper.neoforge)
 
 	compileOnly(libs.sodium.neoforge)
-}
 
-sourceSets.main {
-	val common = project(":mod_common").sourceSets.main.get()
-	java.srcDirs(common.java) // TODO - *sigh* all of this in the name of patches
-	resources.srcDirs(common.resources)
+	include(libs.wrench.wrapper.api.neoforge)
 }

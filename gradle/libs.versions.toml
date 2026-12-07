@@ -1,18 +1,19 @@
 [versions]
-minecraft = "26.4-pre-2"
+minecraft = "26.4-rc-1"
 
 shadow = "9.6.1"
 mod_publish_plugin = "2.2.1"
 
-fabric_loom = "1.19.4"
+fabric_loom = "1.19.7"
 fabric_loader = "0.20.1"
 moddevgradle = "2.0.149"
-neoforge = "26.3.0.118"
+neoforge = "26.3.0.119"
+fancymodloader = "13.0.0"
 
-fabric_api = "0.167.1+26.4"
+fabric_api = "0.169.1+26.4"
 wrench_wrapper = "0.9.3"
 
-modmenu = "22.0.0-alpha.7"
+modmenu = "22.0.0-beta.2"
 sodium = "0.9.3+mc26.3"
 
 [libraries]
@@ -20,6 +21,8 @@ minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric_loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric_loader" }
 
 fabric_api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric_api" }
+neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
+fancymodloader = { module = "net.neoforged.fancymodloader:loader", version.ref = "fancymodloader" }
 wrench_wrapper_api_fabric = { module = "page.langeweile.wrench_wrapper:ww_api_fabric", version.ref = "wrench_wrapper" }
 wrench_wrapper_api_neoforge = { module = "page.langeweile.wrench_wrapper:ww_api_neoforge", version.ref = "wrench_wrapper" }
 wrench_wrapper_impl = { module = "page.langeweile.wrench_wrapper:ww_impl", version.ref = "wrench_wrapper" }
