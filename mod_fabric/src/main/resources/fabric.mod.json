@@ -37,11 +37,6 @@
 		"minecraft": ">=26.3- <26.4",
 		"fabric-api": ">=0.167.0"
 	},
-	"jars": [
-		{
-			"file": "META-INF/jarjar/ww_impl-0.9.3.jar"
-		}
-	],
 	"custom": {
 		"vmp:incompatibleConfig": [
 			"use_optimized_entity_tracking"
