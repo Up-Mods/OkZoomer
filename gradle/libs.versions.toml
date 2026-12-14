@@ -1,20 +1,20 @@
 [versions]
-minecraft = "26.4-rc-2"
+minecraft = "26.4"
 
 shadow = "9.6.1"
 mod_publish_plugin = "2.2.1"
 
-fabric_loom = "1.19.7"
+fabric_loom = "1.20.2"
 fabric_loader = "0.20.1"
-moddevgradle = "2.0.149"
-neoforge = "26.4.0-alpha.0+rc-2.20261207.202146"
-fancymodloader = "13.0.0"
+moddevgradle = "2.0.150"
+neoforge = "26.4.0.33-beta"
+fancymodloader = "13.0.1"
 
-fabric_api = "0.169.2+26.4"
+fabric_api = "0.169.4+26.4"
 wrench_wrapper = "0.9.3"
 
-modmenu = "22.0.0-beta.2"
-sodium = "0.9.3+mc26.3"
+modmenu = "22.0.0-rc.1"
+sodium = "0.9.4+mc26.4"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
