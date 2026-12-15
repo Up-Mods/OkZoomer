@@ -62,10 +62,6 @@ publishMods {
 		minecraftVersions.addAll(listOf("1.21.1"))
 
 		optional {
-			id = "P7dR8mSH" // Fabric API
-		}
-
-		optional {
 			id = "mOgUt4GM" // Mod Menu
 		}
 
@@ -82,7 +78,6 @@ publishMods {
 		client = true
 		changelogType = "markdown"
 
-		optional("fabric-api")
 		optional("modmenu")
 		optional("sodium")
 	}

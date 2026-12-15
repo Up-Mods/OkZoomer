@@ -64,7 +64,7 @@ publishMods {
 		projectId = "aXf2OSFU"
 		minecraftVersions.addAll(listOf("1.21", "1.21.1"))
 
-		optional {
+		requires {
 			id = "P7dR8mSH" // Fabric API
 		}
 
@@ -80,12 +80,12 @@ publishMods {
 	curseforge {
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		projectId = "354047"
-		minecraftVersions.addAll(listOf("1.21.1"))
+		minecraftVersions.addAll(listOf("1.21", "1.21.1"))
 		javaVersions.addAll(listOf(JavaVersion.VERSION_21, JavaVersion.VERSION_25))
 		client = true
 		changelogType = "markdown"
 
-		optional("fabric-api")
+		requires("fabric-api")
 		optional("modmenu")
 		optional("sodium")
 	}
