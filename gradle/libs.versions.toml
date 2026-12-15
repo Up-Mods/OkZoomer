@@ -3,7 +3,7 @@ minecraft = "1.21.1"
 
 mod_publish_plugin = "2.2.1"
 
-fabric_loom = "1.20.2"
+fabric_loom = "1.19.7"
 fabric_loader = "0.20.1"
 moddevgradle = "2.0.150"
 neoforge = "21.1.268"
