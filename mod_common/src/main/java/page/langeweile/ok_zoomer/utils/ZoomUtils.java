@@ -30,6 +30,7 @@ public class ZoomUtils {
 
 	private static Predicate<LocalPlayer> hasSpyglass = player -> player.isCreative();
 	private static Float fadeModifier = null;
+	private static float blendFuncDestColor = -1.0F;
 
 	// The method used for changing the zoom divisor, used by zoom scrolling and the key binds
 	public static void changeZoomDivisor(boolean increase) {
@@ -41,7 +42,7 @@ public class ZoomUtils {
 		int lowerScrollStep = 0;
 
 		int lastZoomStep = zoomStep;
-		zoomStep = increase ? Math.min(zoomStep + 1, upperScrollStep) :  Math.max(zoomStep - 1, -lowerScrollStep);
+		zoomStep = increase ? Math.min(zoomStep + 1, upperScrollStep) : Math.max(zoomStep - 1, -lowerScrollStep);
 
 		float divisor = zoomStep != 0
 			? (float) Math.pow(scrollBase, (float) zoomStep / scrollResolution)
@@ -53,7 +54,7 @@ public class ZoomUtils {
 		}
 
 		if (OkZoomerConfigManager.CONFIG.tweaks.debugScrolling.value()) {
-			minecraft.player.displayClientMessage(Component.literal( zoomStep + " - " + divisor), true);
+			minecraft.player.displayClientMessage(Component.literal(zoomStep + " - " + divisor), true);
 		}
 	}
 
@@ -93,5 +94,13 @@ public class ZoomUtils {
 
 	public static void setFadeModifier(Float fadeModifier) {
 		ZoomUtils.fadeModifier = fadeModifier;
+	}
+
+	public static float getBlendFuncDestColor() {
+		return ZoomUtils.blendFuncDestColor;
+	}
+
+	public static void setBlendFuncDestColor(float blendFuncDestColor) {
+		ZoomUtils.blendFuncDestColor = blendFuncDestColor;
 	}
 }

@@ -34,7 +34,7 @@ public abstract class GuiMixin {
 			overlay.tickBeforeRender(deltaTracker);
 			if (overlay.getActive()) {
 				cancelOverlay.set(overlay.cancelOverlayRendering());
-				InterfaceZoomUtils.breakoutInterface(graphics, () -> overlay.renderOverlay(graphics, deltaTracker, Zoom.getZoomCore().transitionMode()));
+				InterfaceZoomUtils.breakoutWrappedInterface(graphics, () -> overlay.renderOverlay(graphics, deltaTracker, Zoom.getZoomCore().transitionMode()));
 			}
 		}
 	}
@@ -75,12 +75,10 @@ public abstract class GuiMixin {
 		if (OkZoomerConfigManager.CONFIG.appearance.hideCrosshair.value()) {
 			original.call(graphics, deltaTracker);
 		} else {
-			InterfaceZoomUtils.breakoutInterface(graphics, () -> original.call(graphics, deltaTracker));
+			InterfaceZoomUtils.breakoutWrappedInterface(graphics, () -> original.call(graphics, deltaTracker));
 		}
 	}
 
-	// The "fade the whole pipeline" approach was too good to last forever,
-	// We'll just fade on GuiGraphics level
 	@WrapMethod(method = "renderCrosshair")
 	private void fadeCrosshair(GuiGraphics guiGraphics, DeltaTracker deltaTracker, Operation<Void> original) {
 		if (OkZoomerConfigManager.CONFIG.appearance.hideCrosshair.value()) {
@@ -89,6 +87,32 @@ public abstract class GuiMixin {
 			ZoomUtils.setFadeModifier(null);
 		} else {
 			original.call(guiGraphics, deltaTracker);
+		}
+	}
+
+	@WrapMethod(
+		method = {
+			"method_55807",
+			"lambda$new$6"
+		},
+		allow = 1
+	)
+	private void preventDebugHudVisibility(GuiGraphics graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+		InterfaceZoomUtils.breakoutWrappedInterface(graphics, () -> original.call(graphics, deltaTracker));
+	}
+
+	@WrapMethod(
+		method = {
+			"method_55806",
+			"lambda$new$7"
+		},
+		allow = 1
+	)
+	private void preventSubtitleZoom(GuiGraphics graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+		if (!OkZoomerConfigManager.CONFIG.tweaks.persistentCaptions.value()) {
+			original.call(graphics, deltaTracker);
+		} else {
+			InterfaceZoomUtils.breakoutWrappedInterface(graphics, () -> original.call(graphics, deltaTracker));
 		}
 	}
 }

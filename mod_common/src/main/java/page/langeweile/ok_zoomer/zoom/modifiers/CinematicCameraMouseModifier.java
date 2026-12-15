@@ -1,6 +1,5 @@
 package page.langeweile.ok_zoomer.zoom.modifiers;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.util.SmoothDouble;
 
 public class CinematicCameraMouseModifier implements MouseModifier {

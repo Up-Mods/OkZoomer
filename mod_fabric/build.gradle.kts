@@ -1,8 +1,6 @@
-import net.fabricmc.loom.task.RemapJarTask
-
 plugins {
 	id("mod_conventions_loader")
-	alias(libs.plugins.fabric.loom.remap)
+	alias(libs.plugins.fabric.loom)
 	alias(libs.plugins.mod.publish.plugin)
 }
 
@@ -56,7 +54,7 @@ loom {
 
 publishMods {
 	displayName.set("${version.get()} (Fabric)")
-	file = tasks.named<RemapJarTask>("remapJar").get().archiveFile
+	file = tasks.named<net.fabricmc.loom.task.RemapJarTask>("remapJar").get().archiveFile
 	modLoaders = listOf("fabric")
 	changelog = "To Be Updated"
 	type = STABLE
@@ -64,7 +62,7 @@ publishMods {
 	modrinth {
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		projectId = "aXf2OSFU"
-		minecraftVersions.addAll(listOf("1.21.11"))
+		minecraftVersions.addAll(listOf("1.21", "1.21.1"))
 
 		optional {
 			id = "P7dR8mSH" // Fabric API
@@ -82,7 +80,7 @@ publishMods {
 	curseforge {
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		projectId = "354047"
-		minecraftVersions.addAll(listOf("1.21.11"))
+		minecraftVersions.addAll(listOf("1.21.1"))
 		javaVersions.addAll(listOf(JavaVersion.VERSION_21, JavaVersion.VERSION_25))
 		client = true
 		changelogType = "markdown"

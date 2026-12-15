@@ -64,7 +64,7 @@ public class EasedTransitionMode {
 	}
 
 	public float getFade(float tickDelta) {
-		return Mth.lerp(tickDelta, this.lastInternalFade, this.internalFade);
+		return Mth.clamp(Mth.lerp(tickDelta, this.lastInternalFade, this.internalFade), 0.0F, 1.0F);
 	}
 
 	// Once logic is finished? Throw this mess into a profiler

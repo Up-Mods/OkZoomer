@@ -2,10 +2,8 @@ package page.langeweile.ok_zoomer.mixin.common;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.MouseHandler;
-import net.minecraft.client.input.MouseButtonInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -28,7 +26,7 @@ public abstract class MouseHandlerMixin {
 		),
 		cancellable = true
 	)
-	private void zoomScrollOnScroll(CallbackInfo ci, @Local int wheel) {
+	private void zoomScrollOnScroll(CallbackInfo ci, @Local(ordinal = 2) int wheel) {
 		if (wheel != 0) {
 			if (OkZoomerConfigManager.CONFIG.zoomScrolling.zoomScrolling.value()) {
 				if (OkZoomerConfigManager.CONFIG.controls.zoomMode.value().equals(ConfigEnums.ZoomModes.PERSISTENT)) {
@@ -45,20 +43,20 @@ public abstract class MouseHandlerMixin {
 
 	// Handles the zoom scrolling reset through the middle button
 	@Inject(
-		method = "onButton",
+		method = "onPress",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/KeyMapping;set(Lcom/mojang/blaze3d/platform/InputConstants$Key;Z)V"
 		),
 		cancellable = true
 	)
-	private void zoomerOnMouseButton(long handle, MouseButtonInfo rawButtonInfo, int action, CallbackInfo ci, @Local(ordinal = 0) boolean pressed) {
+	private void zoomerOnMouseButton(long handle, int button, int action, int modifiers, CallbackInfo ci, @Local(ordinal = 0) boolean pressed) {
 		if (OkZoomerConfigManager.CONFIG.zoomScrolling.zoomScrolling.value()) {
 			if (OkZoomerConfigManager.CONFIG.controls.zoomMode.value() == ZoomModes.PERSISTENT && !ZoomKeyBinds.ZOOM_KEY.isDown()) {
 				return;
 			}
 
-			if (rawButtonInfo.button() == InputConstants.MOUSE_BUTTON_MIDDLE && pressed && Zoom.isZooming()) {
+			if (button == InputConstants.MOUSE_BUTTON_MIDDLE && pressed && Zoom.isZooming()) {
 				if (OkZoomerConfigManager.CONFIG.zoomScrolling.resetZoomWithMouse.value()) {
 					ZoomUtils.resetZoomDivisor(true);
 					ci.cancel();

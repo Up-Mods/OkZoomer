@@ -2,6 +2,7 @@ package page.langeweile.ok_zoomer.utils;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
+import org.joml.Vector3f;
 import page.langeweile.ok_zoomer.config.OkZoomerConfigManager;
 import page.langeweile.ok_zoomer.zoom.Zoom;
 
@@ -16,11 +17,11 @@ public class InterfaceZoomUtils {
 	}
 
 	public static void zoomInterface(GuiGraphics graphics, Runnable runnable) {
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(-(graphics.guiWidth() / InterfaceZoomUtils.translation), -(graphics.guiHeight() / InterfaceZoomUtils.translation));
-		graphics.pose().scale(InterfaceZoomUtils.scale, InterfaceZoomUtils.scale);
+		graphics.pose().pushPose();
+		graphics.pose().translate(-(graphics.guiWidth() / InterfaceZoomUtils.translation), -(graphics.guiHeight() / InterfaceZoomUtils.translation),  0.0F);
+		graphics.pose().scale(InterfaceZoomUtils.scale, InterfaceZoomUtils.scale, 1.0F);
 		runnable.run();
-		graphics.pose().popMatrix();
+		graphics.pose().popPose();
 	}
 
 	// TODO - This assumes that the popped matrix is the interface zoom one, find a better way to do this!
@@ -28,11 +29,28 @@ public class InterfaceZoomUtils {
 		if (OkZoomerConfigManager.CONFIG.appearance.persistentInterface.value() || !Zoom.getZoomCore().transitionMode().getActive()) {
 			runnable.run();
 		} else {
-			graphics.pose().popMatrix();
+			graphics.pose().popPose();
 			runnable.run();
-			graphics.pose().pushMatrix();
-			graphics.pose().translate(-(graphics.guiWidth() / InterfaceZoomUtils.translation), -(graphics.guiHeight() / InterfaceZoomUtils.translation));
-			graphics.pose().scale(InterfaceZoomUtils.scale, InterfaceZoomUtils.scale);
+			graphics.pose().pushPose();
+			graphics.pose().translate(-(graphics.guiWidth() / InterfaceZoomUtils.translation), -(graphics.guiHeight() / InterfaceZoomUtils.translation), 0.0F);
+			graphics.pose().scale(InterfaceZoomUtils.scale, InterfaceZoomUtils.scale, 1.0F);
+		}
+	}
+
+	// Jesus christ...
+	public static void breakoutWrappedInterface(GuiGraphics graphics, Runnable runnable) {
+		if (OkZoomerConfigManager.CONFIG.appearance.persistentInterface.value() || !Zoom.getZoomCore().transitionMode().getActive()) {
+			runnable.run();
+		} else {
+			var lastPose = graphics.pose().last().pose();
+			graphics.pose().popPose();
+			graphics.pose().popPose();
+			graphics.pose().pushPose();
+			graphics.pose().translate(0.0F, 0.0F, lastPose.getTranslation(new Vector3f()).z);
+			runnable.run();
+			graphics.pose().pushPose();
+			graphics.pose().translate(-(graphics.guiWidth() / InterfaceZoomUtils.translation), -(graphics.guiHeight() / InterfaceZoomUtils.translation), 0.0F);
+			graphics.pose().scale(InterfaceZoomUtils.scale, InterfaceZoomUtils.scale, 1.0F);
 		}
 	}
 }

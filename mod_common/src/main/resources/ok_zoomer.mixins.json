@@ -9,11 +9,12 @@
 		"GuiMixin",
 		"LevelRendererMixin",
 		"MouseHandlerMixin",
-		"SubtitleOverlayMixin",
 		"distance.BlockEntityRendererMixin",
+		"distance.EntityMixin",
 		"distance.IntegratedServerMixin",
-		"distance.LevelRendererMixin",
-		"fade.GuiGraphicsMixin"
+		"fade.GlStateManagerMixin",
+		"fade.GuiGraphicsMixin",
+		"fade.RenderSystemMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

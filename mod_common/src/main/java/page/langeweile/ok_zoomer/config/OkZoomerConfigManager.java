@@ -1,8 +1,7 @@
 package page.langeweile.ok_zoomer.config;
 
 import it.unimi.dsi.fastutil.floats.FloatUnaryOperator;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.Ease;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import page.langeweile.ok_zoomer.utils.ModUtils;
 import page.langeweile.ok_zoomer.zoom.Zoom;
@@ -39,10 +38,10 @@ public class OkZoomerConfigManager {
 		return switch (mode) {
 			case INSTANT -> f -> 1.0F;
 			case LINEAR -> f -> f;
-			case SMOOTH -> Ease::outExpo;
-			case SINE -> Ease::outSine;
-			case BALANCED -> Ease::outCubic;
-			// While the rest is out-of-shelf easings.net easings (yes, Mojang copied them), the Out Elastic easing has been modified to be less nausea-inducing
+			case SMOOTH -> f -> (float) (1.0 - Math.pow(2.0, -10.0 * f));
+			case SINE -> f -> (float) (1.0 - Math.cos(f * Math.PI / 2.0));
+			case BALANCED -> f -> (float) (1.0 - Math.pow(1.0 - f, 3.0));
+			// While the rest is out-of-shelf easings.net easings, the Out Elastic easing has been modified to be less nausea-inducing
 			case SPRING -> f -> (float) (Math.pow(2.0, -10.0F * f) * Mth.sin((f * 10.0F - 0.75F) * 1.5F) + 1.0F);
 		};
 	}
@@ -95,7 +94,7 @@ public class OkZoomerConfigManager {
 	public static Overlay configureOverlay() {
 		// TODO - Restore the "Use Spyglass Texture" option as a new mode
 		var overlayTextureId = CONFIG.appearance.zoomOverlay.value() == ConfigEnums.ZoomOverlays.SPYGLASS
-			? Identifier.withDefaultNamespace("textures/misc/spyglass_scope.png")
+			? ResourceLocation.withDefaultNamespace("textures/misc/spyglass_scope.png")
 			: ModUtils.id("textures/misc/zoom_overlay.png");
 
 		return switch (CONFIG.appearance.zoomOverlay.value()) {

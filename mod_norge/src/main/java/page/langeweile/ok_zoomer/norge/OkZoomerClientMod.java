@@ -11,6 +11,7 @@ import page.langeweile.ok_zoomer.config.OkZoomerConfigManager;
 import page.langeweile.ok_zoomer.config.metadata.RangeSubset;
 import page.langeweile.ok_zoomer.config.metadata.WidgetSize;
 import page.langeweile.ok_zoomer.config.screen.OkZoomerConfigScreen;
+import page.langeweile.ok_zoomer.events.ApplyLoadOnceOptionsEvent;
 import page.langeweile.ok_zoomer.norge.utils.NorgeZoomUtils;
 
 @Mod(value = "ok_zoomer", dist = Dist.CLIENT)
@@ -20,6 +21,8 @@ public class OkZoomerClientMod {
 		ConfigFieldAnnotationProcessor.register(RangeSubset.class, new RangeSubset.Processor());
 
 		OkZoomerConfigManager.init();
+
+		ApplyLoadOnceOptionsEvent.readyClient();
 
 		mod.registerExtensionPoint(IConfigScreenFactory.class, ((mod2, screen) -> (Screen) new OkZoomerConfigScreen(screen)));
 

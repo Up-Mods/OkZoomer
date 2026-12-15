@@ -19,7 +19,7 @@ public abstract class LevelRendererMixin {
 	private float prevZoomDivisor = Float.MIN_VALUE;
 
 	@ModifyExpressionValue(
-		method = "cullTerrain",
+		method = "setupRender",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/SectionOcclusionGraph;consumeFrustumUpdate()Z"
@@ -31,7 +31,7 @@ public abstract class LevelRendererMixin {
 	}
 
 	@Inject(
-		method = "cullTerrain",
+		method = "setupRender",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/LevelRenderer;applyFrustum(Lnet/minecraft/client/renderer/culling/Frustum;)V"

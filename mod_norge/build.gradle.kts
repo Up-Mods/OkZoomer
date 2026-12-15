@@ -1,5 +1,5 @@
 plugins {
-	id("mod_conventions_common")
+	id("mod_conventions_loader")
 	alias(libs.plugins.moddevgradle)
 	alias(libs.plugins.mod.publish.plugin)
 }
@@ -42,20 +42,11 @@ neoForge {
 }
 
 dependencies {
-	implementation(project(":mod_common")) {
-		isTransitive = false
-	}
-
 	implementation(libs.wrench.wrapper.api.neoforge)
 	jarJar(libs.bundles.wrench.wrapper.neoforge)
 
+	runtimeOnly(libs.wrench.wrapper.impl)
 	compileOnly(libs.sodium.neoforge)
-}
-
-sourceSets.main {
-	val common = project(":mod_common").sourceSets.main.get()
-	java.srcDirs(common.java) // TODO - *sigh* all of this in the name of patches
-	resources.srcDirs(common.resources)
 }
 
 publishMods {
@@ -86,7 +77,7 @@ publishMods {
 	curseforge {
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		projectId = "354047"
-		minecraftVersions.addAll(listOf("1.21.11"))
+		minecraftVersions.addAll(listOf("1.21.1"))
 		javaVersions.addAll(listOf(JavaVersion.VERSION_21, JavaVersion.VERSION_25))
 		client = true
 		changelogType = "markdown"

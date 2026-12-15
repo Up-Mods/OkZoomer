@@ -37,15 +37,15 @@ public class GameRendererMixin {
 
 	// TODO - This affects the debug crosshair as well, make it not affect that!
 	@ModifyReturnValue(method = "getFov", at = @At(value = "RETURN", ordinal = 1))
-	private float modifyHandFov(float original, @Local(argsOnly = true) float partialTicks, @Local(argsOnly = true) boolean useFovSetting) {
+	private double modifyFov(double original, @Local(argsOnly = true) float partialTicks, @Local(argsOnly = true) boolean useFovSetting) {
 		if (!Zoom.getZoomCore().transitionMode().getActive() || (!useFovSetting && !OkZoomerConfigManager.CONFIG.appearance.zoomHands.value())) {
 			return original;
 		} else {
-			return Zoom.getZoomCore().transitionMode().applyZoom(original, partialTicks);
+			return Zoom.getZoomCore().transitionMode().applyZoom((float) original, partialTicks);
 		}
 	}
 
-	@ModifyExpressionValue(method = "bobView", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/ClientAvatarState;getInterpolatedBob(F)F"))
+	@ModifyExpressionValue(method = "bobView", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;lerp(FFF)F"))
 	private float modifyBob(float bob, @Local(argsOnly = true) float delta) {
 		if (!Zoom.isZooming() || !OkZoomerConfigManager.CONFIG.appearance.reduceViewBobbing.value()) {
 			return bob;
@@ -55,19 +55,19 @@ public class GameRendererMixin {
 	}
 
 	@ModifyArg(
-		method = "getProjectionMatrixForCulling",
+		method = "renderLevel",
 		at = @At(
 			value = "INVOKE",
-			target = "Ljava/lang/Math;max(FF)F"
+			target = "Ljava/lang/Math;max(DD)D"
 		),
 		index = 1
 	)
-	private float modifyCullingFov(float original) {
+	private double modifyCullingFov(double original) {
 		if (!ZoomUtils.hasSmartOcclusion() || !Zoom.isZooming()) {
 			return original;
 		} else {
 			// Can't be arbitrarily small or else glitching can occur
-			return 5.0F;
+			return 5.0D;
 		}
 	}
 }
